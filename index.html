@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Zones — Emotional Check-In</title>
+<style>
+:root{--ink:#243044;--muted:#617087;--paper:#f7f8fc;--white:#fff;--blue:#dcecff;--green:#dff4e6;--yellow:#fff0bd;--red:#ffdede;--accent:#5c62c9;--line:#e5e9f1;--shadow:0 12px 32px rgba(38,52,79,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.2rem}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#76a9f5,#a78be9,#f5a0a0);display:grid;place-items:center;color:white;font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 16px;font-weight:700;color:var(--ink);background:#eef1f7}button:focus-visible,a:focus-visible{outline:3px solid #343ca7;outline-offset:3px}.primary{background:var(--accent);color:white}.subtle{background:#f0f2f8}.active{background:#e8e8ff;color:#343ca7}
+main{max-width:1080px;margin:30px auto;padding:0 22px 60px}.welcome{background:linear-gradient(120deg,#eef2ff,#fff 70%);border:1px solid #e4e8ff;border-radius:26px;padding:26px 30px;margin-bottom:22px}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;font-weight:800;color:#6c70b5}.welcome h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0}.welcome p{margin:0;color:var(--muted);max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.zone{min-height:190px;text-align:left;padding:20px;border:2px solid transparent;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:.15s}.zone:hover{transform:translateY(-2px)}.zone .emoji{font-size:2.4rem}.zone strong{font-size:1.2rem}.zone small{font-size:.92rem;line-height:1.35}.blue{background:var(--blue)}.green{background:var(--green)}.yellow{background:var(--yellow)}.red{background:var(--red)}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin-top:18px}.panel h2{margin:0 0 6px}.muted{color:var(--muted)}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.chip{background:#f2f4f9;border:1px solid #e4e8ef;padding:12px 16px;border-radius:15px}.chip.selected{background:#e9eaff;border:2px solid var(--accent)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hidden{display:none!important}.stepbar{height:7px;background:#edf0f6;border-radius:10px;overflow:hidden;margin:16px 0}.stepbar span{display:block;height:100%;background:var(--accent);width:25%}.bodymap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bodymap button{padding:15px;background:#f3f5fa}.bodymap button.selected{background:#e9eaff;outline:2px solid var(--accent)}
+.toolbox{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tool{border:1px solid var(--line);border-radius:17px;padding:16px;background:#fbfcff}.tool h3{margin:4px 0}.tool p{margin:0;color:var(--muted)}.tool .emoji{font-size:1.7rem}
+.note{background:#f7f8fc;border-left:4px solid #9b9ee8;padding:12px 15px;border-radius:8px;color:#4f5c72;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f8fc;border-radius:16px;padding:16px}.stat b{display:block;font-size:1.7rem}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.85rem}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:.82rem;font-weight:750}.pblue{background:var(--blue)}.pgreen{background:var(--green)}.pyellow{background:var(--yellow)}.pred{background:var(--red)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin:28px 0 0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.toolbox{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.zone{min-height:165px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.zone{min-height:130px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🌈</div> My Zones <span class="muted" style="font-size:.78rem;font-weight:600">DEMO</span></div>
+ <nav><button id="pupilTab" class="active" onclick="showView('pupil')">Pupil check-in</button><button id="staffTab" onclick="showView('staff')">Staff view</button></nav>
+</header>
+<main>
+<section id="pupilView">
+ <div class="welcome"><div class="eyebrow">A little space to check in</div><h1>Hello there 👋</h1><p>There are no right or wrong feelings. Choose the zone that feels closest to how you are feeling right now. You can also choose “I'm not sure”.</p></div>
+ <section id="home">
+  <h2>How is your engine feeling?</h2><p class="muted">Choose a zone. You can be in any zone, and your feelings can change.</p>
+  <div class="grid">
+   <button class="zone blue" onclick="chooseZone('Blue')"><span class="emoji">🌧️</span><strong>Blue Zone</strong><small>My energy feels low.</small><small>Sad · tired · bored</small></button>
+   <button class="zone green" onclick="chooseZone('Green')"><span class="emoji">🌿</span><strong>Green Zone</strong><small>I feel settled or just right.</small><small>Calm · focused · happy</small></button>
+   <button class="zone yellow" onclick="chooseZone('Yellow')"><span class="emoji">🌤️</span><strong>Yellow Zone</strong><small>My feelings or energy are growing.</small><small>Worried · silly · frustrated</small></button>
+   <button class="zone red" onclick="chooseZone('Red')"><span class="emoji">🌋</span><strong>Red Zone</strong><small>My feelings feel very big.</small><small>Angry · panicked · overwhelmed</small></button>
+  </div>
+  <div class="actions"><button class="subtle" onclick="chooseZone('Not sure')">🤔 I'm not sure</button></div>
+ </section>
+ <section id="emotionStep" class="panel hidden">
+  <div class="eyebrow">Your check-in · Step 1 of 3</div><div class="stepbar"><span style="width:33%"></span></div>
+  <h2 id="emotionTitle">What feeling is closest?</h2><p class="muted">You can pick more than one, or skip this question.</p><div id="emotionChoices" class="chips"></div>
+  <div class="actions"><button onclick="backHome()">Back</button><button class="primary" onclick="goBody()">Next</button></div>
+ </section>
+ <section id="bodyStep" class="panel hidden">
+  <div class="eyebrow">Your check-in · Step 2 of 3</div><div class="stepbar"><span style="width:66%"></span></div>
+  <h2>How does it feel in your body?</h2><p class="muted">You can choose any that fit, or choose “I can't tell”.</p>
+  <div class="bodymap" id="bodyChoices">
+   <button onclick="toggleChoice(this)">💓 Fast heartbeat</button><button onclick="toggleChoice(this)">🫧 Wobbly tummy</button><button onclick="toggleChoice(this)">✊ Tight hands</button><button onclick="toggleChoice(this)">🥱 Heavy or tired</button><button onclick="toggleChoice(this)">🔥 Hot or tense</button><button onclick="toggleChoice(this)">🧊 I feel still or frozen</button><button onclick="toggleChoice(this)">🙂 Comfortable</button><button onclick="toggleChoice(this)">🤷 I can't tell</button>
+  </div>
+  <div class="actions"><button onclick="showStep('emotionStep')">Back</button><button class="primary" onclick="goNeeds()">Next</button></div>
+ </section>
+ <section id="needsStep" class="panel hidden">
+  <div class="eyebrow">Your check-in · Step 3 of 3</div><div class="stepbar"><span style="width:100%"></span></div>
+  <h2>What might help right now?</h2><p class="muted">Choose what you need. It's okay if you aren't sure.</p>
+  <div class="chips" id="needsChoices">
+   <button class="chip" onclick="toggleChoice(this)">🗣️ Talk to someone</button><button class="chip" onclick="toggleChoice(this)">🤫 Quiet time</button><button class="chip" onclick="toggleChoice(this)">🏃 Movement break</button><button class="chip" onclick="toggleChoice(this)">🧸 Sensory activity</button><button class="chip" onclick="toggleChoice(this)">❤️ Reassurance</button><button class="chip" onclick="toggleChoice(this)">💧 Drink or snack</button><button class="chip" onclick="toggleChoice(this)">⏳ A little time</button><button class="chip" onclick="toggleChoice(this)">🤷 I'm not sure</button>
+  </div>
+  <div class="actions"><button onclick="showStep('bodyStep')">Back</button><button class="primary" onclick="finishCheckin()">Finish check-in</button></div>
+ </section>
+ <section id="doneStep" class="panel hidden">
+  <div style="font-size:2.5rem">💛</div><h2>Thank you for checking in.</h2><p id="doneText" class="muted">You did a good job noticing how you feel.</p>
+  <div class="note"><b>Remember:</b> All feelings are okay. You don't have to change your zone. You deserve support in every zone.</div>
+  <div class="actions"><button class="primary" onclick="showToolbox()">Explore my toolbox</button><button onclick="resetCheckin()">New check-in</button></div>
+ </section>
+ <section id="toolboxStep" class="panel hidden">
+  <div class="eyebrow">Your regulation toolbox</div><h2>Choose something that might help</h2><p class="muted">These are ideas, not instructions. Stop if an activity doesn't feel comfortable.</p>
+  <div class="toolbox">
+   <article class="tool"><div class="emoji">🌼</div><h3>Flower and candle breathing</h3><p>Imagine smelling a flower, then gently blowing a candle. Repeat at your own pace.</p></article>
+   <article class="tool"><div class="emoji">🐻</div><h3>Wall pushes</h3><p>Stand safely and gently push against a wall for a few seconds. Take a break whenever you need.</p></article>
+   <article class="tool"><div class="emoji">👀</div><h3>Look and notice</h3><p>Notice three things you can see, two things you can hear and one thing you can feel.</p></article>
+   <article class="tool"><div class="emoji">🎧</div><h3>Sound or quiet</h3><p>Choose a familiar calming sound, or enjoy a quieter space if that suits you.</p></article>
+   <article class="tool"><div class="emoji">🧸</div><h3>Something sensory</h3><p>Try a familiar fidget, soft fabric or other agreed sensory resource.</p></article>
+   <article class="tool"><div class="emoji">💬</div><h3>Ask for support</h3><p>Show a trusted adult: “I need help” or “Please stay with me”.</p></article>
+  </div>
+  <div class="actions"><button class="primary" onclick="resetCheckin()">Finish</button></div>
+ </section>
+</section>
+<section id="staffView" class="hidden">
+ <div class="welcome"><div class="eyebrow">Staff workspace · demonstration data</div><h1>Staff overview</h1><p>A quick view of example check-ins. This prototype uses fictional sample data only; it is not connected to pupil records.</p></div>
+ <div class="stats"><div class="stat"><span class="muted">Example check-ins today</span><b>12</b><span class="muted">Across the provision</span></div><div class="stat"><span class="muted">Pupils requesting support</span><b>3</b><span class="muted">Follow your setting's procedures</span></div><div class="stat"><span class="muted">Most selected zone</span><b>🟢 Green</b><span class="muted">Example only</span></div></div>
+ <section class="panel"><h2>Recent example check-ins</h2><p class="muted">Fictional names and entries to demonstrate the layout.</p><div class="tablewrap"><table><thead><tr><th>Pupil (demo)</th><th>Time</th><th>Zone</th><th>Feeling</th><th>Need selected</th></tr></thead><tbody>
+ <tr><td>Alex</td><td>09:05</td><td><span class="pill pblue">🔵 Blue</span></td><td>Tired</td><td>Quiet time</td></tr>
+ <tr><td>Sam</td><td>09:12</td><td><span class="pill pgreen">🟢 Green</span></td><td>Calm</td><td>None selected</td></tr>
+ <tr><td>Jamie</td><td>09:20</td><td><span class="pill pyellow">🟡 Yellow</span></td><td>Worried</td><td>Talk to someone</td></tr>
+ <tr><td>Riley</td><td>09:31</td><td><span class="pill pred">🔴 Red</span></td><td>Overwhelmed</td><td>Adult support</td></tr>
+ </tbody></table></div></section>
+ <section class="panel"><h2>Important safeguarding and privacy note</h2><p class="muted">This is a visual prototype, not a secure pupil-record system. Do not enter real children's names, sensitive information or safeguarding disclosures. A production version needs authenticated staff accounts, role-based permissions, secure storage, retention rules, a data protection impact assessment and a clearly defined safeguarding response process. A check-in must never be treated as a substitute for speaking to a trusted adult or following safeguarding procedures.</p></section>
+</section>
+<footer>My Zones · Prototype 1 · Every feeling is okay.</footer>
+</main>
+<script>
+let currentZone='', selectedEmotion=[];
+const zoneEmotions={Blue:['Sad','Tired','Bored','Lonely','Unwell','Disappointed'],Green:['Calm','Happy','Focused','Relaxed','Ready','Content'],Yellow:['Worried','Frustrated','Silly','Excited','Nervous','Overwhelmed'],Red:['Angry','Furious','Panicked','Scared','Out of control','Very frustrated'],'Not sure':['I can’t find the word','I’m not sure']};
+function showView(v){document.getElementById('pupilView').classList.toggle('hidden',v!=='pupil');document.getElementById('staffView').classList.toggle('hidden',v!=='staff');document.getElementById('pupilTab').classList.toggle('active',v==='pupil');document.getElementById('staffTab').classList.toggle('active',v==='staff')}
+function hideAll(){['home','emotionStep','bodyStep','needsStep','doneStep','toolboxStep'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function showStep(id){hideAll();document.getElementById(id).classList.remove('hidden')}
+function chooseZone(z){currentZone=z;selectedEmotion=[];document.getElementById('emotionTitle').textContent=z==='Not sure'?'That’s okay. Would any of these words fit?':`What feeling is closest in the ${z} Zone?`;let box=document.getElementById('emotionChoices');box.innerHTML='';zoneEmotions[z].forEach(e=>{let b=document.createElement('button');b.className='chip';b.textContent=e;b.onclick=()=>{b.classList.toggle('selected');if(selectedEmotion.includes(e))selectedEmotion=selectedEmotion.filter(x=>x!==e);else selectedEmotion.push(e)};box.appendChild(b)});showStep('emotionStep')}
+function toggleChoice(el){el.classList.toggle('selected')}
+function backHome(){showStep('home')}
+function goBody(){showStep('bodyStep')}
+function goNeeds(){showStep('needsStep')}
+function finishCheckin(){let emotion=selectedEmotion.length?selectedEmotion.join(', '):'Not selected';document.getElementById('doneText').textContent=`You checked in with the ${currentZone} Zone. ${emotion==='Not selected'?'You chose not to name a feeling.':`You chose: ${emotion}.`} Thank you for noticing what is happening for you.`;showStep('doneStep')}
+function showToolbox(){showStep('toolboxStep')}
+function resetCheckin(){selectedEmotion=[];document.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));showStep('home')}
+</script>
+</body></html>
